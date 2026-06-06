@@ -9,6 +9,7 @@
 #include "GameScene.hpp"
 #include "HomeScene.hpp"
 #include "StyleGuide.h"
+#include "Ant.hpp"
 
 USING_NS_CC;
 
@@ -86,6 +87,12 @@ void GameScene::initObjects() {
             _onBtnExitTouched();
         });
     }
+    
+    auto ant = Ant::createAnt();
+    ant->setPosition(Vec2(100, 100));
+    this->addChild(ant, kChildTagBugAnt);
+
+    ant->move(Vec2(540.0f, 250.0f), 150.0f);
 }
 
 void GameScene::_onBtnExitTouched() {

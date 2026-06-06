@@ -22,6 +22,8 @@ public:
         None = 0,
         kChildTagPlayBG,
         kChildTagBtnExit,
+        kChildTagBugAnt,
+        kChildTagSpider,
 	};
 
 public:

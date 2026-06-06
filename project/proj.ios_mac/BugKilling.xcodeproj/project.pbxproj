@@ -43,6 +43,8 @@
 		C86645FD2FD4625700747A04 /* GameScene.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C86645FB2FD4625700747A04 /* GameScene.cpp */; };
 		C86646092FD482F200747A04 /* HomeScene.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C86646082FD482F200747A04 /* HomeScene.cpp */; };
 		C866460A2FD482F200747A04 /* HomeScene.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C86646082FD482F200747A04 /* HomeScene.cpp */; };
+		C86646262FD48AD500747A04 /* Ant.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C86646252FD48AD500747A04 /* Ant.cpp */; };
+		C86646272FD48AD500747A04 /* Ant.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C86646252FD48AD500747A04 /* Ant.cpp */; };
 		D44C620C132DFF330009C878 /* OpenAL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D44C620B132DFF330009C878 /* OpenAL.framework */; };
 		D44C620E132DFF430009C878 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D44C620D132DFF430009C878 /* AVFoundation.framework */; };
 		D44C6210132DFF4E0009C878 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D44C620F132DFF4E0009C878 /* AudioToolbox.framework */; };
@@ -129,6 +131,8 @@
 		C86646072FD482F200747A04 /* HomeScene.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = HomeScene.hpp; sourceTree = "<group>"; };
 		C86646082FD482F200747A04 /* HomeScene.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = HomeScene.cpp; sourceTree = "<group>"; };
 		C86646112FD4841800747A04 /* StyleGuide.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StyleGuide.h; sourceTree = "<group>"; };
+		C86646242FD48AD500747A04 /* Ant.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = Ant.hpp; sourceTree = "<group>"; };
+		C86646252FD48AD500747A04 /* Ant.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Ant.cpp; sourceTree = "<group>"; };
 		D44C620B132DFF330009C878 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		D44C620D132DFF430009C878 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		D44C620F132DFF4E0009C878 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
@@ -282,6 +286,8 @@
 				C86646072FD482F200747A04 /* HomeScene.hpp */,
 				C86646082FD482F200747A04 /* HomeScene.cpp */,
 				C86646112FD4841800747A04 /* StyleGuide.h */,
+				C86646242FD48AD500747A04 /* Ant.hpp */,
+				C86646252FD48AD500747A04 /* Ant.cpp */,
 			);
 			name = Classes;
 			path = ../Classes;
@@ -443,6 +449,7 @@
 				1AF87B781F6F77F7007BE51C /* AppController.mm in Sources */,
 				1AF87B8B1F6F782A007BE51C /* RootViewController.mm in Sources */,
 				46880B8819C43A87006E1F66 /* AppDelegate.cpp in Sources */,
+				C86646262FD48AD500747A04 /* Ant.cpp in Sources */,
 				1AF87B8A1F6F7822007BE51C /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -455,6 +462,7 @@
 				C866460A2FD482F200747A04 /* HomeScene.cpp in Sources */,
 				C86645FD2FD4625700747A04 /* GameScene.cpp in Sources */,
 				503AE10517EB98FF00D1A890 /* main.cpp in Sources */,
+				C86646272FD48AD500747A04 /* Ant.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
