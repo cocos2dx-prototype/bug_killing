@@ -9,7 +9,7 @@
 #include "GameScene.hpp"
 #include "HomeScene.hpp"
 #include "StyleGuide.h"
-#include "Ant.hpp"
+#include "GameConfig.h"
 
 USING_NS_CC;
 
@@ -52,7 +52,11 @@ void GameScene::update(float delta) {
 
 void GameScene::onEnter() {
 	Scene::onEnter();
+    // Initial population
+    _ensureMinimumBugCount();
 
+    // Spawn one bug every 3 seconds
+    schedule(CC_SCHEDULE_SELECTOR(GameScene::_trySpawnBug), SPAWN_INTERVAL);
 }
 
 void GameScene::onExit() {
@@ -87,18 +91,98 @@ void GameScene::initObjects() {
             _onBtnExitTouched();
         });
     }
-    
-    auto ant = Ant::createAnt();
-    ant->setPosition(Vec2(100, 100));
-    this->addChild(ant, kChildTagBugAnt);
-
-    ant->move(Vec2(540.0f, 250.0f), 150.0f);
 }
 
 void GameScene::_onBtnExitTouched() {
     CCLOG("===_onBtnExitTouched===");
     auto pScene = HomeScene::createHomeScene();
     Director::getInstance()->replaceScene(TransitionFade::create(0.5f, pScene));
+}
+
+Vec2 GameScene::_getRandomPositionOutsideScreen(float offset) {
+    const auto visibleSize =
+        Director::getInstance()->getVisibleSize();
+
+    const float width = visibleSize.width;
+    const float height = visibleSize.height;
+
+    int side = RandomHelper::random_int(0, 3);
+
+    switch (side)
+    {
+    case 0:
+        return Vec2(
+            RandomHelper::random_real(0.0f, width),
+            height + offset);
+
+    case 1:
+        return Vec2(
+            RandomHelper::random_real(0.0f, width),
+            -offset);
+
+    case 2:
+        return Vec2(
+            -offset,
+            RandomHelper::random_real(0.0f, height));
+
+    case 3:
+        return Vec2(
+            width + offset,
+            RandomHelper::random_real(0.0f, height));
+    }
+
+    return Vec2::ZERO;
+}
+
+Ant* GameScene::_spawnBug() {
+    if (_activeBugs.size() >= MAX_BUG_COUNT) {
+        return nullptr;
+    }
+
+    auto ant = Ant::createAnt();
+
+    ant->setPosition(_getRandomPositionOutsideScreen());
+    addChild(ant, kChildTagBugAnt);
+    _activeBugs.push_back(ant);
+    ant->registerCB([this, ant](){
+        _removeBug(ant);
+    });
+    ant->move(Vec2(540.0f, 250.0f), 150.0f);
+    return ant;
+}
+
+void GameScene::_removeBug(Ant* bug) {
+    auto it = std::find(
+        _activeBugs.begin(),
+        _activeBugs.end(),
+        bug);
+
+    if (it == _activeBugs.end())
+    {
+        return;
+    }
+
+    _activeBugs.erase(it);
+
+    bug->removeFromParent();
+    
+    _ensureMinimumBugCount();
+}
+
+int GameScene::_getActiveBugCount() const {
+    return static_cast<int>(_activeBugs.size());
+}
+
+void GameScene::_ensureMinimumBugCount() {
+    while (_activeBugs.size() < MIN_BUG_COUNT) {
+        _spawnBug();
+    }
+}
+
+void GameScene::_trySpawnBug(float) {
+    if (_activeBugs.size() < MAX_BUG_COUNT) {
+        _spawnBug();
+    }
 }
 
 #pragma mark - ### Public Methods ###

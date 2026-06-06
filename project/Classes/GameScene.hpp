@@ -11,6 +11,7 @@
 
 #include "cocos2d.h"
 #include "ui/CocosGUI.h"
+#include "Ant.hpp"
 
 class GameScene : public cocos2d::Scene {
 public:
@@ -43,7 +44,8 @@ private:
     
     cocos2d::Sprite* _pBG;
     cocos2d::ui::Button* _pBtnExit;
-
+    
+    std::vector<Ant*> _activeBugs;
 public:
 
 #pragma mark - ### Class Methods ###
@@ -52,6 +54,13 @@ private:
 	void initObjects();
 
     void _onBtnExitTouched();
+    cocos2d::Vec2 _getRandomPositionOutsideScreen(float offset = 50.0f);
+    
+    Ant* _spawnBug();
+    void _removeBug(Ant* bug);
+    int _getActiveBugCount() const;
+    void _ensureMinimumBugCount();
+    void _trySpawnBug(float delta = 0);
 public:
 
 };

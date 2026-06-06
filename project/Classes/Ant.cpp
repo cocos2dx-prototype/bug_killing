@@ -92,6 +92,10 @@ void Ant::initObjects() {
 }
 
 #pragma mark - ### Public Methods ###
+void Ant::registerCB(std::function<void()> callback) {
+    _callback = callback;
+}
+
 void Ant::move(const Vec2& endPos, float moveSpeed) {
     const Vec2 startPos = getPosition();
     const Vec2 direction = endPos - startPos;
@@ -116,6 +120,9 @@ void Ant::move(const Vec2& endPos, float moveSpeed) {
     Vector<FiniteTimeAction*> listAction;
     listAction.pushBack(MoveTo::create(duration, endPos));
     listAction.pushBack(FadeTo::create(0.35f, 0));
-    listAction.pushBack(RemoveSelf::create());
+    listAction.pushBack(CallFunc::create([this](){
+        setVisible(false);
+        _callback();
+    }));
     runAction(Sequence::create(listAction));
 }

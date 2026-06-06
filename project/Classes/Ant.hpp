@@ -36,6 +36,7 @@ private:
 	cocos2d::Vec2 _center;
     
     cocos2d::Sprite* _pSprite = nullptr;
+    std::function<void()> _callback;
 
 public:
 
@@ -43,8 +44,9 @@ public:
 private:
 	void initValues();
 	void initObjects();
-
+    
 public:
+    void registerCB(std::function<void()> callback);
     void move(const cocos2d::Vec2& endPos, float moveSpeed = 100.0f);
 };
 
