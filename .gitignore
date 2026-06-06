@@ -67,3 +67,18 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+#Cocos2d-x project file
+project/cocos2d
+Podfile.lock
+project/proj.ios_mac/Pods
+contents.xcworkspacedata
+UserInterfaceState.xcuserstate
+project/proj.android/app/.cxx
+project/proj.android/app/release
+project/proj.android
+project/proj.linux
+project/proj.win32
+*.psd
+ant-boot-assets
+png
