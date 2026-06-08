@@ -134,24 +134,26 @@ Vec2 GameScene::_getRandomPositionOutsideScreen(float offset) {
     return Vec2::ZERO;
 }
 
-Ant* GameScene::_spawnBug() {
+Bug* GameScene::_spawnBug() {
     if (_activeBugs.size() >= MAX_BUG_COUNT) {
         return nullptr;
     }
 
-    auto ant = Ant::createAnt();
+    BugID bugID = static_cast<BugID>(cocos2d::RandomHelper::random_int(1, 2));
+    
+    auto bug = Bug::createBug(bugID);
 
-    ant->setPosition(_getRandomPositionOutsideScreen());
-    addChild(ant, kChildTagBugAnt);
-    _activeBugs.push_back(ant);
-    ant->registerCB([this, ant](){
-        _removeBug(ant);
+    bug->setPosition(_getRandomPositionOutsideScreen());
+    addChild(bug, kChildTagBug);
+    _activeBugs.push_back(bug);
+    bug->registerCB([this, bug](){
+        _removeBug(bug);
     });
-    ant->move(Vec2(540.0f, 250.0f), 150.0f);
-    return ant;
+    bug->move(Vec2(540.0f, 250.0f), 150.0f);
+    return bug;
 }
 
-void GameScene::_removeBug(Ant* bug) {
+void GameScene::_removeBug(Bug* bug) {
     auto it = std::find(
         _activeBugs.begin(),
         _activeBugs.end(),
